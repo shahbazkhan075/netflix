@@ -1,0 +1,127 @@
+<!-- <!DOCTYPE html>
+<html>
+
+<head>
+    <title>DOM and Events</title>
+    <style>
+        * {
+            font-family: -apple-system, BlinkMacSystemFont,
+              'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 
+              'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+    </style>
+</head>
+
+<body>
+    <h3>
+        Message will be displayed when 
+        you press a Enter key
+    </h3>
+
+    <input type="text" class="inputArea">
+    <p></p>
+
+    <script>
+        let input = document.querySelector(".inputArea");
+        let p = document.querySelector("p");
+      
+        input.addEventListener('keydown', function(e) {
+            if (e.keyCode == 13) {
+                p.textContent = "You pressed an Enter";
+            }
+        })
+    </script>
+</body>
+
+</html> -->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Infinite Image Slider</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #0e0e0e;
+      font-family: sans-serif;
+    }
+
+    .slider-container {
+      width: 200px;
+      overflow: hidden;
+      padding: 20px 0;
+    }
+
+    .slider-track {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .slider-track img {
+      width: 200px;
+      height: 300px;
+      margin-right: 10px;
+      object-fit: cover;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+<div class="slider-container">
+  <div class="slider-track" id="sliderTrack">
+    <img src="./image/blog.webp" alt="">
+    <img src="./image/faq (1).webp" alt="">
+    <img src="./image/faq.webp" alt="">
+    <img src="./image/geners (1).webp" alt="">
+    <img src="./image/geners.webp" alt="">
+    <img src="./image/faq.webp" alt="">
+    <img src="./image/geners.webp" alt="">
+  </div>
+</div>
+
+<script>
+  const track = document.getElementById('sliderTrack');
+  const images = track.children;
+  const imageWidth = 210; // 200px + 10px margin
+  const visibleCount = Math.floor(window.innerWidth / imageWidth);
+
+  // Step 1: Clone first few images and append to end
+  for (let i = 0; i < visibleCount; i++) {
+    const clone = images[i].cloneNode(true);
+    track.appendChild(clone);
+  }
+
+  let index = 0;
+
+  function slide() {
+    index++;
+    track.style.transition = "transform 0.5s ease-in-out";
+    track.style.transform = `translateX(-${index * imageWidth}px)`;
+
+    // Step 2: Reset when reaching clones
+    setTimeout(() => {
+      if (index >= images.length - visibleCount) {
+        track.style.transition = "none"; // no animation
+        index = 0;
+        track.style.transform = `translateX(0px)`;
+      }
+    }, 500);
+
+    setTimeout(slide, 2000);
+  }
+
+  setTimeout(slide, 2000);
+</script>
+
+</body>
+</html>
